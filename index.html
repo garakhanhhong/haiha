@@ -369,7 +369,7 @@ function paperHtml(){const T=totals(),e=esc,L=named();
 <div class="co"><img alt="Logo Hải Hà" src="${LOGO}"><div>
 <div class="cn">CÔNG TY TNHH ĐIỆN TỬ ĐIỆN LẠNH HẢI HÀ</div>
 <div class="ca">ĐC: 01 Nguyễn Thị Cận, Phường Hòa Khánh, Q, Tp Đà Nẵng</div>
-<div class="ca">ĐT: 0905295740. Email: ngochien872007@gmail.com</div>
+<div class="ca">ĐT: 0774462863. Email: ngochien872007@gmail.com</div>
 </div></div>
 <div class="meta">${meta}</div>
 <h2>THƯ BÁO GIÁ</h2>
@@ -377,8 +377,8 @@ ${v('kg')?`<p class="kg">Kính gửi: ${e(v('kg').toUpperCase())}</p>`:''}
 ${v('dc')?`<p class="dc">Địa chỉ: ${e(titleAddr(v('dc')))}</p>`:''}
 <p class="intro">Trước hết, chúng tôi xin cảm ơn sự hợp tác của quý khách hàng. Theo yêu cầu, chúng tôi xin được hân hạnh gửi đến quý khách hàng báo giá cụ thể như sau:</p>
 <p class="sec">I. BÁO GIÁ: ${e(v('td').toUpperCase())}</p>
-<table><colgroup><col style="width:7%"><col style="width:29%"><col style="width:9%"><col style="width:10%"><col style="width:15%"><col style="width:16%"><col style="width:14%"></colgroup>
-<thead><tr><th>STT</th><th>HẠNG MỤC</th><th>ĐVT</th><th>SỐ LƯỢNG</th><th>ĐƠN GIÁ</th><th>THÀNH TIỀN</th><th>GHI CHÚ</th></tr></thead>
+<table><colgroup><col style="width:7%"><col style="width:31%"><col style="width:9%"><col style="width:8%"><col style="width:15%"><col style="width:16%"><col style="width:14%"></colgroup>
+<thead><tr><th>STT</th><th>HẠNG MỤC</th><th>ĐVT</th><th>SL</th><th>ĐƠN GIÁ</th><th>THÀNH TIỀN</th><th>GHI CHÚ</th></tr></thead>
 <tbody>${b}</tbody></table>
 <p class="bw" data-br>(Bằng chữ: ${words(T.f)}).</p>
 <p class="tax" data-br>${taxNote(T)}</p>
@@ -413,7 +413,7 @@ async function exp(){const m=msgBox();m.textContent='Đang tạo Excel...';
   await loadLib('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js',()=>window.ExcelJS);
   const T=totals(),L=named(),wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Báo giá');
   ws.views=[{showGridLines:false}];
-  [7,38,10,11,17,18,18].forEach((w,i)=>ws.getColumn(i+1).width=w);
+  [7,40,10,9,17,18,18].forEach((w,i)=>ws.getColumn(i+1).width=w);
   const F=(sz,bold,italic)=>({name:'Times New Roman',size:sz||12,bold:!!bold,italic:!!italic,color:{argb:'FF000000'}});
   const thin={style:'thin',color:{argb:'FF000000'}};
   const bord={left:thin,right:thin,top:thin,bottom:thin};
@@ -429,7 +429,7 @@ async function exp(){const m=msgBox();m.textContent='Đang tạo Excel...';
    c.value=txt;c.font=font;c.alignment={horizontal:'left',vertical:'middle',indent:6,wrapText:true};};
   head(1,'CÔNG TY TNHH ĐIỆN TỬ ĐIỆN LẠNH HẢI HÀ',F(14,true));
   head(2,'ĐC: 01 Nguyễn Thị Cận, Phường Hòa Khánh, Q, Tp Đà Nẵng',F(12));
-  head(3,'ĐT: 0905295740. Email: ngochien872007@gmail.com',F(12));
+  head(3,'ĐT: 0774462863. Email: ngochien872007@gmail.com',F(12));
   try{ws.addImage(wb.addImage({base64:await logoPng(),extension:'png'}),
    {tl:{col:0,row:0},ext:{width:72,height:72},editAs:'oneCell'});}catch(e){}
   r=4;
@@ -443,7 +443,7 @@ async function exp(){const m=msgBox();m.textContent='Đang tạo Excel...';
   line('I. BÁO GIÁ: '+v('td').toUpperCase(),F(12,true),{vertical:'middle',wrapText:true},20);
   /* Bảng 7 cột */
   const hdr=r;
-  ['STT','HẠNG MỤC','ĐVT','SỐ LƯỢNG','ĐƠN GIÁ','THÀNH TIỀN','GHI CHÚ'].forEach((t,i)=>{
+  ['STT','HẠNG MỤC','ĐVT','SL','ĐƠN GIÁ','THÀNH TIỀN','GHI CHÚ'].forEach((t,i)=>{
    const c=ws.getCell(r,i+1);c.value=t;c.font=F(12,true);c.border=bord;
    c.alignment={horizontal:'center',vertical:'middle',wrapText:true};});
   ws.getRow(r).height=30;r++;
